@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Отчёт по курсам{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Отчёт по курсам и преподавателям</h2>
+
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Курс</th>
+            <th>Преподаватель</th>
+            <th>Записано студентов</th>
+            <th>Средняя оценка</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for course in courses %}
+        <tr>
+            <td>{{ course.title }}</td>
+            <td>{{ course.teacher.last_name }} {{ course.teacher.first_name }}</td>
+            <td>{{ course.student_count }}</td>
+            <td>{% if course.avg_grade %}{{ course.avg_grade|floatformat:1 }}{% else %}—{% endif %}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<button onclick="window.print()" class="btn btn-outline-primary no-print mt-3">Распечатать</button>
+<a href="{% url 'dashboard' %}" class="btn btn-outline-secondary no-print mt-3">Назад</a>
+{% endblock %}
+
+{% block extra_style %}
+<style>
+    @media print {
+        .no-print {
+            display: none;
+        }
+    }
+</style>
+{% endblock %}

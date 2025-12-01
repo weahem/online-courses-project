@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Студенты курса{% endblock %}
+
+{% block content %}
+<h2>Студенты курса "{{ course.title }}"</h2>
+
+{% if enrollments %}
+<table class="table table-sm table-bordered">
+  <thead>
+    <tr>
+      <th>ФИО</th>
+      <th>Email</th>
+      <th>Телефон</th>
+      <th>Действие</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for e in enrollments %}
+    <tr>
+      <td>{{ e.student.last_name }} {{ e.student.first_name }} {{ e.student.patronymic }}</td>
+      <td>{{ e.student.email }}</td>
+      <td>{{ e.student.phone }}</td>
+      <td>
+        <a href="{% url 'remove_student' course.id e.student.id %}" class="btn btn-sm btn-outline-danger" onclick="return confirm('Удалить студента с курса?')">Удалить</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>На курс пока не записан ни один студент.</p>
+{% endif %}
+
+<a href="{% url 'dashboard' %}" class="btn btn-secondary mt-3">Назад</a>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Ведомость успеваемости{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Ведомость успеваемости студентов</h2>
+
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Курс</th>
+            <th>Фамилия</th>
+            <th>Имя</th>
+            <th>Оценка</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for grade in grades %}
+        <tr>
+            <td>{{ grade.course.title }}</td>
+            <td>{{ grade.student.last_name }}</td>
+            <td>{{ grade.student.first_name }}</td>
+            <td>{{ grade.grade }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<button onclick="window.print()" class="btn btn-outline-primary no-print mt-3">Распечатать</button>
+<a href="{% url 'dashboard' %}" class="btn btn-outline-secondary no-print mt-3">Назад</a>
+
+{% endblock %}
+
+{% block extra_style %}
+<style>
+    @media print {
+        .no-print {
+            display: none;
+        }
+    }
+</style>
+{% endblock %}

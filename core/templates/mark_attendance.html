@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% load static %}
+{% load custom_filters %}
+
+{% block content %}
+<h2 class="text-xl font-semibold mb-4">Отметка посещаемости</h2>
+
+<h4 class="text-lg mb-4">Занятие: {{ lesson.title }} — {{ lesson.date }}</h4>
+
+<form method="post">
+  {% csrf_token %}
+  <table class="table table-striped w-full text-sm bg-white text-black rounded shadow">
+    <thead class="bg-gray-200">
+      <tr>
+        <th class="border px-4 py-2 text-left">Студент</th>
+        <th class="border px-4 py-2 text-center">Присутствие</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for student in students %}
+        <tr class="hover:bg-gray-100">
+            <td class="border px-4 py-2">{{ student.last_name }} {{ student.first_name }}</td>
+            <td class="border px-4 py-2 text-center">
+                {% with present=attendances|dictkey:student.id %}
+                    <input type="checkbox" name="present_{{ student.id }}" {% if present %}checked{% endif %}>
+                {% endwith %}
+            </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+    <div class="mt-4 flex gap-4">
+        <button type="submit"
+                class="btn btn-primary me-2">
+            💾 Сохранить
+        </button>
+
+        <a href="{% url 'dashboard' %}"
+            class="btn btn-secondary">
+                ← Назад
+        </a>
+
+    </div>
+
+</form>
+{% endblock %}

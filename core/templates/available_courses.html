@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Доступные курсы{% endblock %}
+
+{% block content %}
+<h2>Доступные курсы для записи</h2>
+
+{% if courses %}
+<table class="table">
+    <thead><tr><th>Курс</th><th>Преподаватель</th><th></th></tr></thead>
+    <tbody>
+        {% for course in courses %}
+        <tr>
+            <td>{{ course.title }}</td>
+            <td>{{ course.teacher.last_name }} {{ course.teacher.first_name }}</td>
+            <td>
+                <a href="{% url 'enroll_course' course.id %}" class="btn btn-sm btn-success">
+                    Записаться
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>Все доступные курсы уже добавлены.</p>
+{% endif %}
+
+<a href="{% url 'dashboard' %}" class="btn btn-secondary mt-3">Назад</a>
+{% endblock %}

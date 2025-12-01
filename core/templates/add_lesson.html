@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Добавить занятие{% endblock %}
+
+{% block content %}
+<h2>Добавить занятие</h2>
+
+<form method="post" class="mt-4">
+  {% csrf_token %}
+  <div class="mb-3">
+    <label for="title" class="form-label">Название занятия</label>
+    <input type="text" id="title" name="title" class="form-control" required>
+  </div>
+
+  <div class="mb-3">
+    <label for="date" class="form-label">Дата</label>
+    <input type="date" id="date" name="date" class="form-control" required>
+  </div>
+
+  <div class="mb-3">
+    <label for="time" class="form-label">Время</label>
+    <input type="time" id="time" name="time" class="form-control" required>
+  </div>
+
+  <div class="mb-3">
+    <label for="course" class="form-label">Курс</label>
+    <select id="course" name="course" class="form-select" required>
+      {% for course in courses %}
+        <option value="{{ course.id }}">{{ course.title }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="mt-4">
+    <button type="submit" class="btn btn-success me-2">➕ Добавить</button>
+    <a href="{% url 'dashboard' %}" class="btn btn-secondary">← Назад</a>
+  </div>
+</form>
+{% endblock %}

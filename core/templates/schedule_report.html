@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Расписание занятий{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Расписание занятий</h2>
+
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Дата</th>
+            <th>Время</th>
+            <th>Курс</th>
+            <th>Преподаватель</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for lesson in lessons %}
+        <tr>
+            <td>{{ lesson.date|date:"d.m.Y" }}</td>
+            <td>{{ lesson.time|time:"H:i" }}</td>
+            <td>{{ lesson.course.title }}</td>
+            <td>{{ lesson.course.teacher.last_name }} {{ lesson.course.teacher.first_name }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<button onclick="window.print()" class="btn btn-outline-primary no-print mt-3">Распечатать</button>
+<a href="{% url 'dashboard' %}" class="btn btn-outline-secondary no-print mt-3">Назад</a>
+{% endblock %}
+
+{% block extra_style %}
+<style>
+    @media print {
+        .no-print {
+            display: none;
+        }
+    }
+</style>
+{% endblock %}

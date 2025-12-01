@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="mb-4">Оценки по курсу: {{ course.title }}</h3>
+
+{% if grades %}
+<table class="table table-bordered table-sm">
+  <thead>
+    <tr>
+      <th>Студент</th>
+      <th>Оценка</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for grade in grades %}
+    <tr>
+      <td>{{ grade.student.last_name }} {{ grade.student.first_name }} {{ grade.student.middle_name }}</td>
+      <td>{{ grade.grade }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="text-muted">Пока нет выставленных оценок.</p>
+{% endif %}
+
+<a href="{% url 'dashboard' %}" class="btn btn-sm btn-secondary mt-3">Назад</a>
+{% endblock %}

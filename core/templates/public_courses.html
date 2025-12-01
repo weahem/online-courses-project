@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Курсы{% endblock %}
+{% block content %}
+<h2>Доступные курсы</h2>
+<ul>
+    {% for course in courses %}
+    <li>
+        <strong>{{ course.title }}</strong> — направление: {{ course.direction.name }},
+        преподаёт: {{ course.teacher.first_name }} {{ course.teacher.last_name }}
+    </li>
+    {% empty %}
+    <li>Пока нет доступных курсов</li>
+    {% endfor %}
+</ul>
+<a href="{% url 'index' %}" class="btn btn-secondary mt-3">Назад</a>
+{% endblock %}

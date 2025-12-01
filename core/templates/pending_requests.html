@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Заявки на курсы{% endblock %}
+
+{% block content %}
+<h2>Заявки на курсы</h2>
+
+{% if enrollments %}
+<table class="table">
+    <thead>
+        <tr>
+            <th>Студент</th>
+            <th>Курс</th>
+            <th>Дата заявки</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for e in enrollments %}
+        <tr>
+            <td>{{ e.student.last_name }} {{ e.student.first_name }}</td>
+            <td>{{ e.course.title }}</td>
+            <td>{{ e.enrollment_date|date:"d.m.Y H:i" }}</td>
+            <td>
+                <a href="{% url 'handle_enrollment' e.id 'approve' %}" class="btn btn-sm btn-success">Подтвердить</a>
+                <a href="{% url 'handle_enrollment' e.id 'reject' %}" class="btn btn-sm btn-danger">Отклонить</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>Нет новых заявок.</p>
+{% endif %}
+
+<a href="{% url 'dashboard' %}" class="btn btn-secondary mt-3">Назад</a>
+{% endblock %}

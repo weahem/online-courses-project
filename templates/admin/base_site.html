@@ -1,0 +1,50 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block title %}Администрирование – Онлайн-Курсы{% endblock %}
+
+{% block extrastyle %}
+<link rel="stylesheet" href="{% static 'css/admin_custom.css' %}">
+<style>
+.extra-reports-top {
+    background-color: #181818;
+    padding: 10px 20px;
+    margin: 20px 0;
+    border: 1px solid #2a2a2a;
+    border-radius: 6px;
+}
+.extra-reports-top h3 {
+    color: #f9c74f;
+    margin-bottom: 10px;
+}
+.extra-reports-top a {
+    display: inline-block;
+    margin-right: 10px;
+    padding: 6px 12px;
+    background-color: #0077cc;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+}
+.extra-reports-top a:hover {
+    background-color: #005fa3;
+}
+</style>
+{% endblock %}
+
+{% block branding %}
+<div style="display: flex; align-items: center; justify-content: space-between; padding-right: 70px;">
+    <h1 id="site-name" style="margin: 0;">
+        <a href="{% url 'admin:index' %}">Онлайн-Курсы</a>
+    </h1>
+
+    <!-- Ссылка на хаб отчётов -->
+    <a href="{% url 'reports_home' %}"
+       style="color: #66b2ff; text-decoration: none; font-weight: bold; font-size: 16px;">
+        📊 Отчёты
+    </a>
+</div>
+{% endblock %}
+
+
+

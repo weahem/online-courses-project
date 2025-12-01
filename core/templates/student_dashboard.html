@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}Кабинет студента{% endblock %}
+{% block content %}
+<h2>Добро пожаловать, {{ student.first_name }}!</h2>
+
+<h4 class="mt-4">Ваши курсы:</h4>
+<ul>
+    {% for course in courses %}
+        <li>{{ course.title }}</li>
+    {% empty %}
+        <li>Вы не записаны ни на один курс.</li>
+    {% endfor %}
+</ul>
+<a href="{% url 'available_courses' %}" class="btn btn-outline-primary mt-3">
+    Записаться на новый курс
+</a>
+
+<h4 class="mt-4">Успеваемость:</h4>
+<table class="table table-striped">
+    <thead><tr><th>Курс</th><th>Оценка</th></tr></thead>
+    <tbody>
+        {% for grade in grades %}
+        <tr>
+            <td>{{ grade.course.title }}</td>
+            <td>{{ grade.grade }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="2">Нет оценок</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h4 class="mt-4">Ваше расписание:</h4>
+<table class="table table-bordered">
+    <thead><tr><th>Дата</th><th>Время</th><th>Занятие</th><th>Курс</th></tr></thead>
+    <tbody>
+        {% for lesson in lessons %}
+        <tr>
+            <td>{{ lesson.date }}</td>
+            <td>{{ lesson.time }}</td>
+            <td>{{ lesson.title }}</td>
+            <td>{{ lesson.course.title }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4">Занятий пока нет</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h4 class="mt-4">Ожидающие заявки:</h4>
+<ul>
+    {% for e in pending_enrollments %}
+        <li>{{ e.course.title }} — статус: {{ e.status }}</li>
+    {% empty %}
+        <li>Нет активных заявок.</li>
+    {% endfor %}
+</ul>
+
+
+
+
+
+<h4 class="mt-4">Отклонённые заявки</h4>
+<p class="text-muted">
+  Ниже отображаются заявки, которые были отклонены преподавателями. Вы можете подать заявку повторно.
+</p>
+{% if rejected_enrollments %}
+<table class="table table-sm table-bordered">
+  <thead>
+    <tr>
+      <th>Курс</th>
+      <th>Дата подачи</th>
+      <th>Статус</th>
+      <th>Действие</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for e in rejected_enrollments %}
+    <tr>
+      <td>{{ e.course.title }}</td>
+      <td>{{ e.enrollment_date|date:"d.m.Y H:i" }}</td>
+      <td class="text-danger fw-bold">Отклонена</td>
+      <td>
+        <a href="{% url 'enroll_course' e.course.id %}" class="btn btn-sm btn-outline-primary">
+          Подать повторно
+        </a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="text-muted">Нет отклонённых заявок.</p>
+{% endif %}
+
+<a href="{% url 'logout' %}" class="btn btn-secondary mt-3">Выйти</a>
+{% endblock %}
